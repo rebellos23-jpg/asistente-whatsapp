@@ -1,0 +1,90 @@
+{
+  "nombre": "Rebellos Tattoos Ink",
+  "nombre_corto": "Rebellos",
+  "lema": "Tinta con carácter",
+  "descripcion": "Estudio de tatuajes especializado en piezas personalizadas. Realismo, blackwork, color, fine line, lettering y más.",
+  "horario_texto": "Todos los días · 10:00 a. m. – 9:00 p. m.",
+  "apertura": "10:00",
+  "cierre": "21:00",
+  "ciudad": "Matamoros",
+  "direccion": "Calle loma alta Colonia loma bonita #13",
+  "whatsapp": "8681015759",
+  "instagram": "rebellostattoosoficial",
+  "adelanto": {
+    "monto": 200,
+    "moneda": "MXN",
+    "simbolo": "$",
+    "texto": "Aparta tu cita con un adelanto de $200 MXN.",
+    "detalle": "Los $200 forman parte del precio total de tu tatuaje. Si no asistes a tu cita o no avisas con antelación, el adelanto se pierde."
+  },
+  "factores_precio": [
+    {
+      "titulo": "Estilo",
+      "texto": "Realismo, blackwork, fine line, lettering… Cada técnica exige distinto tiempo, precisión y detalle."
+    },
+    {
+      "titulo": "Color",
+      "texto": "Blanco y negro o a color: las tintas, las sesiones y el trabajo cambian el precio."
+    },
+    {
+      "titulo": "Tamaño",
+      "texto": "No es lo mismo un detalle pequeño que una pieza para brazo completo. El tamaño define las horas de trabajo."
+    },
+    {
+      "titulo": "Zona del cuerpo",
+      "texto": "La ubicación influye en la dificultad y en la comodidad de la sesión. Cada zona tiene su chiste."
+    }
+  ],
+  "estilos": [
+    "Realismo",
+    "Blackwork",
+    "Tradicional / Old School",
+    "Neo tradicional",
+    "Fine line",
+    "Lettering",
+    "Color / Acuarela",
+    "Geométrico",
+    "Otro / No estoy seguro"
+  ],
+  "tamanos": [
+    "Pequeño (menos de 10 cm)",
+    "Mediano (10 a 20 cm)",
+    "Grande (más de 20 cm)",
+    "No estoy seguro"
+  ],
+  "zonas": [
+    "Brazo",
+    "Antebrazo",
+    "Pecho",
+    "Espalda",
+    "Pierna",
+    "Costillas",
+    "Cuello",
+    "Manos",
+    "Otra"
+  ],
+  "colores": [
+    "Blanco y negro",
+    "A color",
+    "No estoy seguro"
+  ],
+  "horas_cita": [
+    "10:00 a. m.",
+    "11:00 a. m.",
+    "12:00 p. m.",
+    "1:00 p. m.",
+    "2:00 p. m.",
+    "3:00 p. m.",
+    "4:00 p. m.",
+    "5:00 p. m.",
+    "6:00 p. m.",
+    "7:00 p. m.",
+    "Flexible (me acomodo a la disponibilidad)"
+  ],
+  "experiencia_opciones": [
+    "Menos de 1 año",
+    "1 a 3 años",
+    "3 a 5 años",
+    "Más de 5 años"
+  ]
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel del estudio · Rebellos Tattoos Ink</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/brand/favicon-64.png') }}">
+  <style>
+    :root {
+      --bg: #08070a; --panel: #131017; --panel-2: #1a1622; --line: rgba(226,178,76,.2);
+      --line-soft: rgba(255,255,255,.08); --gold: #e2b24c; --gold-light: #f7d98e;
+      --grad-gold: linear-gradient(135deg,#8a5a12,#e2b24c 30%,#fff0c2 50%,#d9a43d 70%,#7a4c0c);
+      --ink: #f5eee3; --muted: #b7ab9b; --faint: #8b8072; --red: #e05065; --green: #56c98b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.55; }
+    a { color: var(--gold-light); }
+    .wrap { width: min(100% - 36px, 1100px); margin-inline: auto; }
+    .top { position: sticky; top: 0; z-index: 10; background: rgba(8,7,10,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .top__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 38px; height: auto; border-radius: 5px; }
+    .brand strong { display: block; font-size: 1rem; letter-spacing: .04em; }
+    .brand small { display: block; color: var(--gold); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+    .top__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(226,178,76,.45); color: var(--ink); font-weight: 700; font-size: .82rem; text-decoration: none; background: transparent; cursor: pointer; transition: .2s; }
+    .btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(226,178,76,.08); }
+    .btn--gold { background-image: var(--grad-gold); color: #1a1106; border-color: transparent; }
+    .btn--gold:hover { color: #1a1106; background-color: transparent; }
+    main { padding: 28px 0 64px; }
+    .notice { margin: 0 0 22px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(226,178,76,.07); color: #e8dcc8; font-size: .86rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 34px; }
+    .stat { padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, rgba(27,22,34,.9), rgba(14,12,18,.95)); }
+    .stat span { display: block; color: var(--faint); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+    .stat strong { font-size: 1.9rem; line-height: 1.1; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+    section { margin-bottom: 46px; }
+    h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 1.18rem; letter-spacing: .02em; }
+    h2 .count { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding: 0 8px; border-radius: 999px; background: rgba(226,178,76,.14); border: 1px solid var(--line); color: var(--gold-light); font-size: .76rem; }
+    .empty { padding: 26px 22px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); text-align: center; font-size: .9rem; }
+    .card { padding: 20px 22px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, rgba(25,21,31,.92), rgba(13,11,17,.96)); }
+    .card__head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card__who { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card__who strong { font-size: 1.05rem; }
+    .card time { color: var(--faint); font-size: .78rem; white-space: nowrap; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(86,201,139,.14); border: 1px solid rgba(86,201,139,.4); color: #8be3b1; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .badge--cita { background: rgba(226,178,76,.16); border-color: rgba(226,178,76,.5); color: var(--gold-light); }
+    .badge--post { background: rgba(160,130,255,.14); border-color: rgba(160,130,255,.4); color: #cbbcff; }
+    .badge--in { background: rgba(86,201,139,.14); border-color: rgba(86,201,139,.4); color: #8be3b1; }
+    .badge--out { background: rgba(226,178,76,.14); border-color: rgba(226,178,76,.4); color: var(--gold-light); }
+    .folio { color: var(--faint); font-size: .76rem; font-family: ui-monospace, monospace; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 18px; }
+    .grid .label, .desc .label { display: block; color: var(--faint); font-size: .68rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 2px; }
+    .grid > div { min-width: 0; overflow-wrap: anywhere; font-size: .9rem; }
+    .desc { margin-top: 14px; }
+    .desc p { margin: 0; white-space: pre-line; color: #e6dccd; font-size: .92rem; }
+    .files { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .files a { display: block; width: 96px; height: 96px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0b0910; }
+    .files img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .msg { padding: 14px 18px; margin-bottom: 10px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(19,16,24,.75); }
+    .msg__head { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 6px; font-size: .8rem; color: var(--muted); }
+    .msg__head strong { color: var(--ink); }
+    .msg__head time { margin-left: auto; color: var(--faint); font-size: .74rem; }
+    .msg p { margin: 0; white-space: pre-line; font-size: .9rem; color: #e6dccd; }
+    .hint { margin: 0 0 14px; color: var(--muted); font-size: .86rem; }
+    footer { padding: 22px 0 40px; border-top: 1px solid var(--line-soft); color: var(--faint); font-size: .78rem; }
+    footer a { color: var(--muted); }
+    @media (max-width: 560px) { .card { padding: 16px; } .top__actions .btn { padding: 8px 12px; font-size: .78rem; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="brand" href="/admin">
+        <img src="{{ url_for('static', filename='img/brand/logo-badge.webp') }}" alt="">
+        <span><strong>Panel del estudio</strong><small>Rebellos Tattoos Ink</small></span>
+      </a>
+      <div class="top__actions">
+        <a class="btn" href="/" target="_blank" rel="noopener">Ver la página ↗</a>
+        <a class="btn btn--gold" href="/admin">Actualizar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% if not estudio.whatsapp %}
+    <p class="notice">
+      💡 Las solicitudes de la página ya se guardan aquí. Para activar el botón de WhatsApp, el asistente y el envío de mensajes, agrega tu número en <code>data/estudio.json</code> y tus credenciales de Meta en el archivo <code>.env</code> (los pasos están en el README).
+    </p>
+    {% endif %}
+
+    <div class="stats">
+      <div class="stat"><span>Cotizaciones y citas</span><strong>{{ resumen.cotizaciones }}</strong></div>
+      <div class="stat"><span>Citas solicitadas</span><strong>{{ resumen.citas }}</strong></div>
+      <div class="stat"><span>Postulaciones</span><strong>{{ resumen.postulaciones }}</strong></div>
+      <div class="stat"><span>Mensajes de WhatsApp</span><strong>{{ resumen.mensajes }}</strong></div>
+    </div>
+
+    <section id="cotizaciones">
+      <h2>Solicitudes de cotización y citas <span class="count">{{ cotizaciones|length }}</span></h2>
+      <p class="hint">Cada persona que envió el formulario de la página. Responde a su WhatsApp dando clic en el número.</p>
+      {% for c in cotizaciones %}
+      <article class="card">
+        <div class="card__head">
+          <div class="card__who">
+            <span class="badge {{ 'badge--cita' if c.tipo == 'cita' else '' }}">{{ 'Cita' if c.tipo == 'cita' else 'Cotización' }}</span>
+            <strong>{{ c.nombre }}</strong>
+            <span class="folio">{{ c.folio }}</span>
+          </div>
+          <time datetime="{{ c.creado_en }}">{{ c.creado_en|fecha_bonita }}</time>
+        </div>
+        <div class="grid">
+          <div><span class="label">WhatsApp</span><a href="https://wa.me/{{ c.whatsapp }}" target="_blank" rel="noopener">+{{ c.whatsapp }}</a></div>
+          <div><span class="label">Instagram</span>{% if c.instagram %}<a href="https://www.instagram.com/{{ c.instagram }}/" target="_blank" rel="noopener">@{{ c.instagram }}</a>{% else %}—{% endif %}</div>
+          <div><span class="label">Estilo</span>{{ c.estilo }}</div>
+          <div><span class="label">Color</span>{{ c.color }}</div>
+          <div><span class="label">Tamaño</span>{{ c.tamano }}</div>
+          <div><span class="label">Zona del cuerpo</span>{{ c.zona }}</div>
+          {% if c.tipo == 'cita' %}
+          <div><span class="label">Fecha preferida</span>{% if c.fecha_preferida|length == 10 %}{{ c.fecha_preferida[8:10] }}/{{ c.fecha_preferida[5:7] }}/{{ c.fecha_preferida[0:4] }}{% else %}{{ c.fecha_preferida or '—' }}{% endif %}</div>
+          <div><span class="label">Horario preferido</span>{{ c.hora_preferida or '—' }}</div>
+          <div><span class="label">Aviso de adelanto</span>{% if c.adelanto_aceptado %}<span style="color:var(--green);font-weight:700">Aceptado ✓</span>{% else %}No aceptado{% endif %}</div>
+          {% endif %}
+        </div>
+        <div class="desc">
+          <span class="label">Idea del tatuaje</span>
+          <p>{{ c.descripcion }}</p>
+        </div>
+        {% if c.archivos %}
+        <div class="files" aria-label="Fotos de referencia">
+          {% for archivo in c.archivos %}
+          <a href="{{ url_for('admin_archivo', relativa=archivo) }}" target="_blank" rel="noopener" title="Abrir foto de referencia">
+            <img src="{{ url_for('admin_archivo', relativa=archivo) }}" alt="Foto de referencia de {{ c.nombre }}" loading="lazy">
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {% else %}
+      <div class="empty">Todavía no hay solicitudes. Cuando alguien envíe el formulario de la página, aparecerá aquí.</div>
+      {% endfor %}
+    </section>
+
+    <section id="postulaciones">
+      <h2>Postulaciones para unirse al equipo <span class="count">{{ postulaciones|length }}</span></h2>
+      {% for p in postulaciones %}
+      <article class="card">
+        <div class="card__head">
+          <div class="card__who">
+            <span class="badge badge--post">Tatuador/a</span>
+            <strong>{{ p.nombre }}</strong>
+            <span class="folio">{{ p.folio }}</span>
+          </div>
+          <time datetime="{{ p.creado_en }}">{{ p.creado_en|fecha_bonita }}</time>
+        </div>
+        <div class="grid">
+          <div><span class="label">WhatsApp</span><a href="https://wa.me/{{ p.whatsapp }}" target="_blank" rel="noopener">+{{ p.whatsapp }}</a></div>
+          <div><span class="label">Instagram</span>{% if p.instagram %}<a href="https://www.instagram.com/{{ p.instagram }}/" target="_blank" rel="noopener">@{{ p.instagram }}</a>{% else %}—{% endif %}</div>
+          <div><span class="label">Portafolio</span>{% if p.portafolio %}<a href="{{ p.portafolio }}" target="_blank" rel="noopener nofollow">Abrir link ↗</a>{% else %}—{% endif %}</div>
+          <div><span class="label">Estilos</span>{{ p.estilos }}</div>
+          <div><span class="label">Experiencia</span>{{ p.experiencia }}</div>
+        </div>
+        <div class="desc">
+          <span class="label">Sobre su trabajo</span>
+          <p>{{ p.mensaje }}</p>
+        </div>
+      </article>
+      {% else %}
+      <div class="empty">Todavía no hay postulaciones. Las que lleguen desde la sección «Únete al equipo» aparecerán aquí.</div>
+      {% endfor %}
+    </section>
+
+    <section id="mensajes">
+      <h2>Mensajes de WhatsApp <span class="count">{{ mensajes|length }}</span></h2>
+      <p class="hint">Últimos mensajes recibidos y las respuestas del asistente. Si aún no conectas WhatsApp Cloud API, los envíos se muestran en modo simulación.</p>
+      {% for m in mensajes %}
+      <article class="msg">
+        <div class="msg__head">
+          <span class="badge {{ 'badge--in' if m.direccion == 'entrante' else 'badge--out' }}">{{ 'Cliente' if m.direccion == 'entrante' else 'Asistente' }}</span>
+          <strong>{{ m.nombre or ('+' ~ m.telefono) }}</strong>
+          <span>+{{ m.telefono }}</span>
+          {% if m.simulado %}<span class="folio">· simulado</span>{% endif %}
+          <time datetime="{{ m.creado_en }}">{{ m.creado_en|fecha_bonita }}</time>
+        </div>
+        <p>{{ m.texto }}</p>
+      </article>
+      {% else %}
+      <div class="empty">Todavía no hay mensajes de WhatsApp.</div>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Panel privado de Rebellos Tattoos Ink · <a href="/">Volver a la página</a> · Las solicitudes se guardan en <code>instance/rebellos.db</code>
+    </div>
+  </footer>
+</body>
+</html>

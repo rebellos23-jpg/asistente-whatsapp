@@ -1,0 +1,47 @@
+IMÁGENES NUEVAS PARA LA PÁGINA
+================================
+
+Deja aquí las fotos que quieras cambiar o agregar a la página.
+Puedes ponerlas con su nombre original (JPG, PNG, WebP, etc.).
+
+Para que sea fácil identificarlas, ayúdame con alguno de estos datos
+(en el nombre del archivo o me los dices en el chat):
+
+  - ¿Qué foto reemplaza? (por ejemplo: "reemplaza Calavera" o "reemplaza Estudio interior")
+  - Si es nueva: ¿va en Galería (tatuajes), en Estudio, o es para el equipo?
+  - Título corto que quieres que aparezca (opcional)
+  - Descripción breve para accesibilidad (opcional)
+
+Fotos actuales que se pueden reemplazar:
+
+GALERÍA (tatuajes):
+  - buho-rojo.webp .......... "Búho rojo"
+  - cuello-color.webp ....... "Cuello"
+  - espalda-color.webp ...... "Espalda a color"
+  - serpiente-color.webp .... "Serpiente"
+  - lettering.webp .......... "Lettering"
+  - floral-color.webp ....... "Floral"
+  - sol-fine-line.webp ...... "Sol fine line"
+  - geometrico.webp ......... "Geométrico"
+  - calavera.webp ........... "Calavera"
+  - blackwork-brazo.webp .... "Blackwork"
+
+ESTUDIO:
+  - estudio-interior.webp .... "El estudio"
+  - estudio-trabajando.webp .. "Manos a la obra"
+  - estudio-vista.webp ....... "Área de trabajo"
+  - estacion-trabajo.webp .... "Estación de tinta"
+
+OTRAS:
+  - equipo-bg.webp .......... Fondo de la sección "Únete al equipo"
+  - brand/ .................. Logos y favicon
+  - artistas/ ............... Foto del tatuador (aún no hay)
+
+Recomendaciones:
+  - Manda las fotos originales (no capturas de pantalla de baja calidad).
+  - Mientras más resolución, mejor (mínimo ~1200 px del lado largo).
+  - No importa si están en JPG o PNG: aquí se convierten a WebP y se optimizan.
+  - Puedes dejar varias fotos; dime para cada una qué uso quieres.
+
+Cuando estén listas, avísame en el chat y yo las acomodo, optimizo y
+actualizo la galería y los textos.

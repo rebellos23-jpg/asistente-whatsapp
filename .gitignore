@@ -1,0 +1,18 @@
+# Secretos y configuración local
+.env
+
+# Entorno de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Datos privados: base de datos, fotos de clientes y copias de seguridad
+instance/
+*.db
+*.sqlite3
+*.log
+
+# Sistema
+.DS_Store

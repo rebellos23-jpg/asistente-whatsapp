@@ -1,0 +1,38 @@
+[
+  {
+    "pregunta": "¿Cuánto cuesta un tatuaje?",
+    "respuesta": "Depende del estilo, el color, el tamaño y la zona del cuerpo. Por eso cada pieza se cotiza de forma personalizada: cuéntanos tu idea y te damos un presupuesto sin compromiso."
+  },
+  {
+    "pregunta": "¿Cuál es el horario del estudio?",
+    "respuesta": "Atendemos todos los días de 10:00 a. m. a 9:00 p. m. La cita se agenda según disponibilidad."
+  },
+  {
+    "pregunta": "¿Cómo aparto mi cita?",
+    "respuesta": "Llena el formulario de esta página con tu idea y tus referencias. Para confirmar la cita se deja un adelanto de $200 MXN."
+  },
+  {
+    "pregunta": "¿El adelanto se descuenta del precio del tatuaje?",
+    "respuesta": "Sí. Los $200 MXN forman parte del precio total de tu tatuaje: se descuentan al pagar el resto."
+  },
+  {
+    "pregunta": "¿Qué pasa si no puedo asistir a mi cita?",
+    "respuesta": "Avísanos con antelación para reagendar. Si faltas a tu cita o no avisas, el adelanto se pierde."
+  },
+  {
+    "pregunta": "¿Puedo subir mi propia foto o idea?",
+    "respuesta": "Claro. En el formulario de cotización puedes subir hasta 5 imágenes de referencia (tu idea, un boceto o una foto del estilo que te gusta). También puedes ayudarte de una descripción de lo que imaginas."
+  },
+  {
+    "pregunta": "¿Qué estilos hacen?",
+    "respuesta": "Realismo, blackwork, tradicional, neo tradicional, fine line, lettering, color, acuarela y geométrico, entre otros. Si tu idea es distinta, cuéntanosla y la revisamos contigo."
+  },
+  {
+    "pregunta": "¿Necesito cita o puedo llegar sin cita?",
+    "respuesta": "Recomendamos agendar para dedicarte el tiempo y la atención que mereces. Escríbenos por WhatsApp o desde el formulario y revisamos disponibilidad."
+  },
+  {
+    "pregunta": "¿Qué debo hacer antes de mi cita?",
+    "respuesta": "Descansa bien, hidrátate, come algo antes de venir y trae una identificación oficial. Si tienes alguna condición médica relevante, coméntanosla al agendar."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "nombre": "Rebellos",
+    "rol": "Fundador · Tatuador",
+    "estilos": ["Realismo", "Blackwork", "Color"],
+    "bio": "Fundador de Rebellos Tattoos Ink. Diseños personalizados con identidad propia: realismo, blackwork y color.",
+    "instagram": "rebellostattoos",
+    "foto": "",
+    "iniciales": "RB",
+    "invitacion": false
+  },
+  {
+    "invitacion": true,
+    "titulo": "¿Tatuador/a?",
+    "texto": "Este lugar puede ser tuyo. Buscamos artistas con estilo propio para sumarse al equipo.",
+    "boton": "Quiero postularme"
+  }
+]

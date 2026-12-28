@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebellos Tattoos Ink · Estudio de tatuajes | Cotiza y agenda tu cita</title>
+  <meta name="description" content="Estudio de tatuajes Rebellos Tattoos Ink. Realismo, blackwork, color, fine line y más. Cotiza tu idea, sube tus referencias y agenda tu cita con un adelanto de $200 MXN. Horario: 10:00 a. m. a 9:00 p. m.">
+  <meta name="theme-color" content="#08070a">
+  <meta property="og:title" content="Rebellos Tattoos Ink · Tinta con carácter">
+  <meta property="og:description" content="Cotiza tu tatuaje y agenda tu cita en línea. Sube tu foto o idea y recibe tu cotización por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ url_for('static', filename='img/brand/logo-emblem.webp', _external=True) }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/brand/favicon-64.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/brand/favicon.png') }}">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/cinzel-decorative-700.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/manrope-400_800.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='img/brand/logo-emblem-560.webp') }}" as="image" type="image/webp">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>document.documentElement.classList.add('js', 'intro-lock');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TattooParlor",
+    "name": "{{ estudio.nombre }}",
+    "description": "{{ estudio.descripcion }}",
+    "image": "{{ url_for('static', filename='img/brand/logo-emblem.webp', _external=True) }}",
+    "openingHours": "Mo-Su 10:00-21:00",
+    "sameAs": ["https://www.instagram.com/{{ estudio.instagram }}/"],
+    "makesOffer": {
+      "@type": "Offer",
+      "name": "Adelanto para apartar cita",
+      "price": "{{ estudio.adelanto.monto }}",
+      "priceCurrency": "{{ estudio.adelanto.moneda }}"
+    }
+  }
+  </script>
+</head>
+{% set logo_badge = url_for('static', filename='img/brand/logo-badge.webp') %}
+{% set logo_emblem = url_for('static', filename='img/brand/logo-emblem.webp') %}
+{% set logo_emblema_sm = url_for('static', filename='img/brand/logo-emblem-560.webp') %}
+<body class="page">
+
+  <!-- ============================================================
+       INTRO: logo animado al abrir la página
+       ============================================================ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__glow intro__glow--gold"></div>
+    <div class="intro__glow intro__glow--red"></div>
+    <div class="intro__content">
+      <div class="intro__emblem">
+        <span class="intro__ring"></span>
+        <span class="intro__ring intro__ring--2"></span>
+        <span class="intro__ring intro__ring--3"></span>
+        <img src="{{ logo_emblema_sm }}" alt="" width="490" height="560" fetchpriority="high">
+        <span class="intro__shine"></span>
+        <span class="intro__flare"></span>
+      </div>
+      <p class="intro__kicker">Estudio de tatuajes</p>
+      <p class="intro__title">
+        <span class="intro__title-main">Rebellos</span>
+        <span class="intro__title-sub">Tattoos Ink</span>
+      </p>
+      <p class="intro__tag"><i></i> Tinta con carácter <i></i></p>
+    </div>
+    <button class="intro__skip" id="introSkip" type="button">Entrar <span aria-hidden="true">→</span></button>
+  </div>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============================================================
+       ENCABEZADO
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio" aria-label="{{ estudio.nombre }} — Inicio">
+        <img class="brand__badge" src="{{ logo_badge }}" alt="" width="44" height="56">
+        <span class="brand__text">
+          <strong>Rebellos</strong>
+          <small>Tattoos Ink</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#artistas">Artistas</a>
+        <a href="#artista">El artista</a>
+        <a href="#equipo">Únete al equipo</a>
+        <a href="#idea">Sube tu idea</a>
+        <a href="#estudio">El estudio</a>
+        <a href="#videos">Videos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn--gold btn--sm nav__cta" href="#cotizar">Cotizar / Agendar</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="icon-btn" href="https://www.instagram.com/{{ estudio.instagram }}/" target="_blank" rel="noopener" aria-label="Instagram @{{ estudio.instagram }}">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="btn btn--gold btn--sm header__cta" href="#cotizar">Agendar cita</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============================================================
+         1. HERO
+         ============================================================ -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="pill reveal">
+            <span class="pill__dot"></span>
+            Estudio de tatuajes · {{ estudio.horario_texto }}
+          </p>
+          <h1 class="hero__title reveal" style="--delay:.08s">Tinta con <em>carácter</em></h1>
+          <p class="hero__lead reveal" style="--delay:.16s">
+            Piezas personalizadas que hablan de ti. Realismo, blackwork, color, fine line y más:
+            cuéntanos tu idea, súbela a la página y te cotizamos por WhatsApp.
+          </p>
+          <div class="hero__actions reveal" style="--delay:.24s">
+            <a class="btn btn--gold btn--lg" href="#cotizar">Cotiza tu tatuaje <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost btn--lg" href="#artistas">Conoce al artista</a>
+          </div>
+          <ul class="hero__facts reveal" style="--delay:.32s">
+            <li>
+              <strong>{{ estudio.adelanto.simbolo }}{{ estudio.adelanto.monto }} <small>{{ estudio.adelanto.moneda }}</small></strong>
+              <span>de adelanto para apartar tu cita*</span>
+            </li>
+            <li>
+              <strong>10 am – 9 pm</strong>
+              <span>todos los días</span>
+            </li>
+            <li>
+              <strong>@{{ estudio.instagram }}</strong>
+              <span>síguenos en Instagram</span>
+            </li>
+          </ul>
+          <p class="hero__fineprint reveal" style="--delay:.36s">*El adelanto se descuenta del precio total de tu tatuaje.</p>
+        </div>
+
+        <div class="hero__visual reveal" style="--delay:.12s">
+          <div class="hero__halo" aria-hidden="true"></div>
+          <div class="hero__orbit" aria-hidden="true">
+            <span class="orbit__ring"></span>
+            <span class="orbit__dot orbit__dot--1"></span>
+            <span class="orbit__dot orbit__dot--2"></span>
+            <span class="orbit__dot orbit__dot--3"></span>
+          </div>
+          <img class="hero__emblem" src="{{ logo_emblem }}" alt="Emblema de Rebellos Tattoos Ink: diablillo tatuador con las letras RT enjoyadas" width="875" height="1000">
+          <span class="spark spark--1" aria-hidden="true">✦</span>
+          <span class="spark spark--2" aria-hidden="true">✦</span>
+          <span class="spark spark--3" aria-hidden="true">◆</span>
+          <span class="spark spark--4" aria-hidden="true">✦</span>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          {% for _ in range(2) %}
+          <div class="marquee__group">
+            {% for estilo in estudio.estilos if 'Otro' not in estilo %}
+            <span>{{ estilo }}</span><b>✦</b>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. ARTISTAS
+         ============================================================ -->
+    <section class="section artists" id="artistas">
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow"><span>✦</span> El equipo</p>
+          <h2 class="section-title">Los <em>artistas</em></h2>
+          <p class="section-lead">Cada tatuaje lo diseña y tatúa alguien que le pone nombre y cara a tu idea.</p>
+        </header>
+
+        <div class="artists__grid">
+          {% for artista in artistas %}
+          <article class="artist-card reveal" style="--delay:{{ loop.index0 * 0.08 }}s">
+            <div class="artist-card__portrait">
+              {% if artista.foto %}
+              <img class="artist-card__photo" src="{{ url_for('static', filename='img/' ~ artista.foto) }}" alt="Foto de {{ artista.nombre }}" loading="lazy">
+              {% else %}
+              <span class="artist-card__frame" aria-hidden="true"></span>
+              <span class="artist-card__monogram" aria-hidden="true">{{ artista.iniciales }}</span>
+              <img class="artist-card__mini" src="{{ logo_badge }}" alt="" width="88" height="112" loading="lazy" aria-hidden="true">
+              {% endif %}
+              <span class="artist-card__tape" aria-hidden="true">Rebellos · 23</span>
+            </div>
+            <div class="artist-card__body">
+              <p class="artist-card__role">{{ artista.rol }}</p>
+              <h3 class="artist-card__name">{{ artista.nombre }}</h3>
+              <ul class="chips" aria-label="Estilos de {{ artista.nombre }}">
+                {% for estilo in artista.estilos %}
+                <li>{{ estilo }}</li>
+                {% endfor %}
+              </ul>
+              <p class="artist-card__bio">{{ artista.bio }}</p>
+              <div class="artist-card__actions">
+                <a class="btn btn--gold" href="#cotizar" data-artista="{{ artista.nombre }}">Cotizar mi tatuaje <span class="btn__arrow" aria-hidden="true">→</span></a>
+                {% if artista.instagram %}
+                <a class="link-ig" href="https://www.instagram.com/{{ artista.instagram }}/" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+                  @{{ artista.instagram }}
+                </a>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <p class="artists__note reveal">¿Tu estilo no aparece en la lista? Escríbenos: revisamos cada idea para asignarte al artista ideal.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. TATUADOR FUNDADOR (video en bucle en lugar de la foto)
+         ============================================================ -->
+    <section class="section artista" id="artista">
+      <div class="container artista__inner">
+        <div class="artista__video">
+          <video class="artista__player" autoplay loop muted playsinline poster="{{ url_for('static', filename='img/estudio/rebellos-tattoo.webp') }}">
+            <source src="{{ url_for('static', filename='videos/rebellostunel.mp4') }}" type="video/mp4">
+            Tu navegador no soporta video.
+          </video>
+          <span class="artista__etiqueta">Tatuador fundador</span>
+        </div>
+        <div class="artista__copy">
+          <p class="eyebrow reveal"><span>✦</span> Erick Erebalo</p>
+          <h2 class="section-title reveal" style="--delay:.06s">Tatuador <em>fundador</em></h2>
+          <p class="section-lead reveal" style="--delay:.12s">
+            Esta soy yo, tatuando y dando vida a cada idea. Si te late mi trabajo, agenda tu cita y hagamos algo grande juntos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. ÚNETE AL EQUIPO (sombra de persona)
+         ============================================================ -->
+    <section class="section join" id="equipo">
+      <div class="join__bg" aria-hidden="true"></div>
+      <div class="container join__inner">
+        <div class="join__figure reveal" aria-hidden="true">
+          <div class="join__spot"></div>
+          <div class="join__rings"></div>
+          <svg class="silhouette" viewBox="0 0 420 640" role="presentation" focusable="false">
+            <defs>
+              <linearGradient id="silGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a2118"/>
+                <stop offset=".45" stop-color="#100d0d"/>
+                <stop offset="1" stop-color="#050405"/>
+              </linearGradient>
+              <radialGradient id="silFloor" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#e2b24c" stop-opacity=".38"/>
+                <stop offset="1" stop-color="#e2b24c" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="210" cy="606" rx="150" ry="20" fill="url(#silFloor)"/>
+            <g fill="url(#silGrad)">
+              <!-- piernas -->
+              <path d="M140 372 L206 372 L198 468 L182 560 L128 560 L133 468 Z"/>
+              <path d="M214 372 L280 372 L287 468 L292 560 L238 560 L222 468 Z"/>
+              <!-- zapatos -->
+              <path d="M124 554 L184 554 L190 576 C191 589 181 596 165 596 L98 596 C88 596 88 582 102 578 Z"/>
+              <path d="M236 554 L296 554 L318 578 C332 582 332 596 322 596 L255 596 C239 596 229 589 230 576 Z"/>
+              <!-- torso y hombros -->
+              <path d="M190 164 C158 166 126 178 110 206 C98 230 102 264 116 304 L138 352 L136 392 L284 392 L282 352 L304 304 C318 264 322 230 310 206 C294 178 262 166 230 164 Z"/>
+              <!-- brazos cruzados -->
+              <path d="M124 210 C100 250 100 306 126 334 C170 348 226 334 270 310" fill="none" stroke="url(#silGrad)" stroke-width="42" stroke-linecap="round"/>
+              <path d="M296 210 C320 250 320 306 294 334 C250 346 194 330 150 304" fill="none" stroke="url(#silGrad)" stroke-width="42" stroke-linecap="round"/>
+              <!-- cuello -->
+              <rect x="190" y="140" width="40" height="40" rx="10"/>
+              <!-- cabeza -->
+              <ellipse cx="210" cy="108" rx="43" ry="50"/>
+              <!-- gorra -->
+              <path d="M164 100 C160 60 186 42 214 42 C244 42 264 66 256 102 Z"/>
+              <path d="M222 94 C254 86 286 90 302 103 C280 110 246 109 224 105 Z"/>
+              <circle cx="218" cy="50" r="7"/>
+              <!-- orejas -->
+              <ellipse cx="166" cy="112" rx="9" ry="15"/>
+              <ellipse cx="254" cy="112" rx="9" ry="15"/>
+            </g>
+          </svg>
+          <span class="join__tag">Tu lugar aquí</span>
+        </div>
+
+        <div class="join__copy">
+          <p class="eyebrow reveal"><span>✦</span> Trabaja con nosotros</p>
+          <h2 class="section-title reveal" style="--delay:.06s">¿Eres tatuador/a?<br><em>Este lugar puede ser tuyo.</em></h2>
+          <p class="section-lead reveal" style="--delay:.12s">
+            En Rebellos Tattoos Ink buscamos artistas con estilo propio, ganas de crecer y amor por el detalle.
+            Si te late la idea, queremos conocer tu trabajo.
+          </p>
+          <ul class="join__perks">
+            <li class="reveal" style="--delay:.16s"><span aria-hidden="true">◆</span> Un espacio con equipo y ambiente de estudio</li>
+            <li class="reveal" style="--delay:.22s"><span aria-hidden="true">◆</span> Clientes que llegan por la página y por WhatsApp</li>
+            <li class="reveal" style="--delay:.28s"><span aria-hidden="true">◆</span> Libertad para desarrollar tu estilo y tus proyectos</li>
+          </ul>
+          <div class="join__actions reveal" style="--delay:.32s">
+            <button class="btn btn--gold btn--lg" type="button" data-open-modal="modalEquipo">Quiero postularme <span class="btn__arrow" aria-hidden="true">→</span></button>
+          </div>
+          <p class="join__fine reveal" style="--delay:.36s">Revisamos tu portafolio y te contactamos por WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. SUBE TU FOTO O IDEA
+         ============================================================ -->
+    <section class="section idea" id="idea">
+      <div class="container idea__inner">
+        <div class="idea__copy">
+          <p class="eyebrow reveal"><span>✦</span> Tu idea</p>
+          <h2 class="section-title reveal" style="--delay:.06s">Sube tu foto o <em>idea</em></h2>
+          <p class="section-lead reveal" style="--delay:.12s">
+            ¿Tienes una imagen de referencia, un boceto o la foto del lugar donde quieres tu tatuaje?
+            Súbela y la usamos para preparar tu cotización.
+          </p>
+          <ul class="ticks">
+            <li class="reveal" style="--delay:.16s">Hasta 5 imágenes en JPG, PNG o WebP (máx. 8 MB cada una)</li>
+            <li class="reveal" style="--delay:.22s">Mientras más clara la referencia, más precisa tu cotización</li>
+            <li class="reveal" style="--delay:.28s">También puedes describir tu idea con tus propias palabras</li>
+          </ul>
+        </div>
+
+        <div class="idea__panel reveal" style="--delay:.1s">
+          <div class="dropzone" data-dropzone tabindex="0" role="button" aria-label="Subir fotos de referencia (hasta 5 imágenes)">
+            <span class="dropzone__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+            </span>
+            <p class="dropzone__title">Arrastra tus fotos aquí</p>
+            <p class="dropzone__hint">o haz clic para elegirlas <span class="dropzone__sep">·</span> máx. 5</p>
+            <input class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple data-file-input tabindex="-1">
+          </div>
+          <p class="form-error" data-error="archivos" role="alert" hidden></p>
+          <div class="previews" data-previews hidden></div>
+
+          <label class="field">
+            <span class="field__label">Cuéntanos tu idea en una frase <small>(opcional)</small></span>
+            <textarea id="ideaNota" rows="2" maxlength="600" placeholder="Ej.: Un búho en el antebrazo, blanco y negro con un toque de rojo"></textarea>
+          </label>
+
+          <button class="btn btn--gold btn--full" type="button" id="ideaContinuar">
+            Llevar mi idea al cotizador <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="idea__fine">Se guardarán en el formulario de abajo; ahí completas tus datos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. GALERÍA DEL ESTUDIO
+         ============================================================ -->
+    <section class="section studio" id="estudio">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>✦</span> El estudio</p>
+          <h2 class="section-title">Así se ve <em>el estudio</em></h2>
+          <p class="section-lead">Un espacio pensado para trabajar a gusto y que te sientas en confianza. Toca una foto para verla en grande.</p>
+        </header>
+
+        <div class="gallery-tabs reveal" role="tablist" aria-label="Galería de fotos">
+          <button class="gallery-tab is-active" type="button" role="tab" id="tabEstudio" aria-selected="true" aria-controls="panelEstudio" data-galeria-tab="estudio">
+            El estudio <span>{{ galeria_estudio|length }}</span>
+          </button>
+          <button class="gallery-tab" type="button" role="tab" id="tabTatuajes" aria-selected="false" aria-controls="panelTatuajes" data-galeria-tab="tatuajes" tabindex="-1">
+            Trabajos <span>{{ galeria_tatuajes|length }}</span>
+          </button>
+          <button class="gallery-tab" type="button" role="tab" id="tabRotulacion" aria-selected="false" aria-controls="panelRotulacion" data-galeria-tab="rotulacion" tabindex="-1">
+            Rotulación <span>{{ galeria_rotulacion|length }}</span>
+          </button>
+          <button class="gallery-tab" type="button" role="tab" id="tabAmigos" aria-selected="false" aria-controls="panelAmigos" data-galeria-tab="amigos" tabindex="-1">
+            Amigos <span>{{ galeria_amigos|length }}</span>
+          </button>
+        </div>
+
+        <div class="gallery-panel" id="panelEstudio" role="tabpanel" aria-labelledby="tabEstudio" data-galeria-panel="estudio">
+          <div class="gallery-grid gallery-grid--estudio">
+            {% for foto in galeria_estudio %}
+            <button class="gallery-item gallery-item--{{ foto.forma|default('vertical') }} reveal" type="button"
+                    data-galeria-item data-src="{{ url_for('static', filename='img/' ~ foto.archivo) }}"
+                    data-caption="{{ foto.alt }}" style="--delay:{{ loop.index0 * 0.06 }}s">
+              <img src="{{ url_for('static', filename='img/' ~ foto.archivo) }}" alt="{{ foto.alt }}" loading="lazy" decoding="async">
+              <span class="gallery-item__overlay"><span class="gallery-item__title">{{ foto.titulo }}</span><span class="gallery-item__zoom" aria-hidden="true">＋</span></span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="gallery-panel" id="panelTatuajes" role="tabpanel" aria-labelledby="tabTatuajes" data-galeria-panel="tatuajes" hidden>
+          <div class="gallery-grid gallery-grid--tatuajes">
+            {% for foto in galeria_tatuajes %}
+            <button class="gallery-item" type="button"
+                    data-galeria-item data-src="{{ url_for('static', filename='img/' ~ foto.archivo) }}"
+                    data-caption="{{ foto.alt }}">
+              <img src="{{ url_for('static', filename='img/' ~ foto.archivo) }}" alt="{{ foto.alt }}" loading="lazy" decoding="async">
+              <span class="gallery-item__overlay"><span class="gallery-item__title">{{ foto.titulo }}</span><span class="gallery-item__zoom" aria-hidden="true">＋</span></span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="gallery-panel" id="panelRotulacion" role="tabpanel" aria-labelledby="tabRotulacion" data-galeria-panel="rotulacion" hidden>
+          <div class="gallery-grid gallery-grid--rotulacion">
+            {% for foto in galeria_rotulacion %}
+            <button class="gallery-item" type="button"
+                    data-galeria-item data-src="{{ url_for('static', filename='img/' ~ foto.archivo) }}"
+                    data-caption="{{ foto.alt }}">
+              <img src="{{ url_for('static', filename='img/' ~ foto.archivo) }}" alt="{{ foto.alt }}" loading="lazy" decoding="async">
+              <span class="gallery-item__overlay"><span class="gallery-item__title">{{ foto.titulo }}</span><span class="gallery-item__zoom" aria-hidden="true">＋</span></span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="gallery-panel" id="panelAmigos" role="tabpanel" aria-labelledby="tabAmigos" data-galeria-panel="amigos" hidden>
+          <div class="gallery-grid gallery-grid--amigos">
+            {% for foto in galeria_amigos %}
+            <button class="gallery-item" type="button"
+                    data-galeria-item data-src="{{ url_for('static', filename='img/' ~ foto.archivo) }}"
+                    data-caption="{{ foto.alt }}">
+              <img src="{{ url_for('static', filename='img/' ~ foto.archivo) }}" alt="{{ foto.alt }}" loading="lazy" decoding="async">
+              <span class="gallery-item__overlay"><span class="gallery-item__title">{{ foto.titulo }}</span><span class="gallery-item__zoom" aria-hidden="true">＋</span></span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5b. VIDEO COMERCIAL (iPhone + texto)
+         ============================================================ -->
+    <section class="section comercial" id="videos">
+      <div class="container comercial__inner">
+        <div class="comercial__telefono">
+          <div class="iphone">
+            <div class="iphone__notch"></div>
+            <video class="iphone__pantalla" autoplay loop muted playsinline poster="{{ url_for('static', filename='img/estudio/rebellos-tattoo.webp') }}">
+              <source src="{{ url_for('static', filename='videos/comercialtattooex.mp4') }}" type="video/mp4">
+              Tu navegador no soporta video.
+            </video>
+          </div>
+        </div>
+        <div class="comercial__texto">
+          <header class="section-head reveal">
+            <p class="eyebrow"><span>✦</span> Video comercial</p>
+            <h2 class="section-title reveal" style="--delay:.06s">¿Todavía cargas con el <em>recuerdo de tu ex</em>?</h2>
+          </header>
+          <p class="comercial__frase reveal" style="--delay:.12s">
+            ¡Que no te persiga toda la vida!<br>
+            A veces el pasado sí se puede tapar… y en <strong>Rebellos Tattoos</strong> te ayudamos a convertirlo en algo mucho mejor.
+          </p>
+          <p class="comercial__ubicacion reveal" style="--delay:.18s">
+            📍 Visítanos en <strong>Matamoros</strong> y agenda tu cita.
+          </p>
+          <p class="comercial__lema reveal" style="--delay:.24s">
+            <strong>A huevo, hijos de la tinta.</strong> 🔥
+          </p>
+          <div class="comercial__acciones reveal" style="--delay:.3s">
+            <a class="btn btn--gold" href="#cotizar" target="_blank" rel="noopener">Agendar mi cita →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. PREGUNTAS FRECUENTES
+         ============================================================ -->
+    <section class="section faq" id="preguntas">
+      <div class="container faq__inner">
+        <div class="faq__intro">
+          <p class="eyebrow reveal"><span>✦</span> Resolvemos tus dudas</p>
+          <h2 class="section-title reveal" style="--delay:.06s">Preguntas <em>frecuentes</em></h2>
+          <p class="section-lead reveal" style="--delay:.12s">
+            Lo que más nos preguntan antes de tatuarse. Si no encuentras tu respuesta, escríbenos desde el
+            <a href="#cotizar">cotizador</a> y te contestamos por WhatsApp.
+          </p>
+          <div class="faq__card reveal" style="--delay:.18s">
+            <div class="faq__card-row">
+              <span class="faq__card-label">Horario</span>
+              <span class="faq__card-value">Todos los días<br>10:00 a. m. – 9:00 p. m.</span>
+            </div>
+            <div class="faq__card-row">
+              <span class="faq__card-label">Adelanto</span>
+              <span class="faq__card-value">{{ estudio.adelanto.simbolo }}{{ estudio.adelanto.monto }} {{ estudio.adelanto.moneda }}<br><small>Se descuenta del precio total</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__list">
+          {% for item in preguntas %}
+          <details class="faq-item reveal" style="--delay:{{ loop.index0 * 0.04 }}s" name="faq" {% if loop.first %}open{% endif %}>
+            <summary>
+              <span class="faq-item__num" aria-hidden="true">{{ '%02d' % loop.index }}</span>
+              <span class="faq-item__q">{{ item.pregunta }}</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__a"><p>{{ item.respuesta }}</p></div>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. COTIZADOR Y AGENDA DE CITA
+         ============================================================ -->
+    <section class="section quote" id="cotizar">
+      <div class="quote__glow" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow"><span>✦</span> Cotiza y agenda</p>
+          <h2 class="section-title">Cuéntanos tu <em>idea</em></h2>
+          <p class="section-lead">Completa el formulario y te respondemos por WhatsApp con tu cotización y disponibilidad. Sin compromiso.</p>
+        </header>
+
+        <div class="quote__grid">
+          <div class="quote__form-wrap reveal" id="cotizadorPanel">
+            <form class="form" id="formCotizar" novalidate enctype="multipart/form-data" autocomplete="on">
+              <input class="hp" type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <fieldset class="segmented">
+                <legend class="field__label">¿Qué quieres hacer? <span class="req">*</span></legend>
+                <div class="segmented__options">
+                  <label>
+                    <input type="radio" name="tipo" value="cotizacion" checked>
+                    <span>
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                      Quiero cotizar
+                    </span>
+                  </label>
+                  <label>
+                    <input type="radio" name="tipo" value="cita">
+                    <span>
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                      Quiero agendar cita
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-row">
+                <label class="field">
+                  <span class="field__label">Nombre completo <span class="req">*</span></span>
+                  <input type="text" name="nombre" required maxlength="80" autocomplete="name" placeholder="Tu nombre">
+                </label>
+                <label class="field">
+                  <span class="field__label">WhatsApp <span class="req">*</span></span>
+                  <input type="tel" name="whatsapp" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="55 1234 5678">
+                  <small class="field__hint">A este número te mandamos tu cotización.</small>
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field__label">Instagram <small>(opcional)</small></span>
+                <input type="text" name="instagram" maxlength="60" placeholder="@tuusuario">
+              </label>
+
+              <div class="form-row">
+                <label class="field">
+                  <span class="field__label">Estilo <span class="req">*</span></span>
+                  <select name="estilo" required>
+                    <option value="" selected disabled>Elige un estilo</option>
+                    {% for opcion in estudio.estilos %}
+                    <option value="{{ opcion }}">{{ opcion }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field__label">Color <span class="req">*</span></span>
+                  <select name="color" required>
+                    <option value="" selected disabled>Elige una opción</option>
+                    {% for opcion in estudio.colores %}
+                    <option value="{{ opcion }}">{{ opcion }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label class="field">
+                  <span class="field__label">Tamaño <span class="req">*</span></span>
+                  <select name="tamano" required>
+                    <option value="" selected disabled>Elige un tamaño</option>
+                    {% for opcion in estudio.tamanos %}
+                    <option value="{{ opcion }}">{{ opcion }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field__label">Zona del cuerpo <span class="req">*</span></span>
+                  <select name="zona" required>
+                    <option value="" selected disabled>Elige una zona</option>
+                    {% for opcion in estudio.zonas %}
+                    <option value="{{ opcion }}">{{ opcion }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field__label">Describe tu idea <span class="req">*</span> <small class="field__count" data-contador>0/800</small></span>
+                <textarea name="descripcion" required minlength="10" maxlength="800" rows="4" placeholder="Ej.: Quiero un búho en el antebrazo, en blanco y negro con un detalle rojo. Me gusta el estilo de las fotos de la galería."></textarea>
+              </label>
+
+              <div class="field">
+                <span class="field__label">Fotos de referencia <small>(opcional · hasta 5)</small></span>
+                <div class="dropzone dropzone--compact" data-dropzone tabindex="0" role="button" aria-label="Agregar fotos de referencia (hasta 5 imágenes)">
+                  <span class="dropzone__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+                  </span>
+                  <span class="dropzone__text"><strong>Agrega tus referencias</strong> <small>arrastra o haz clic · JPG, PNG o WebP</small></span>
+                  <input class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple data-file-input tabindex="-1">
+                </div>
+                <p class="form-error" data-error="archivos" role="alert" hidden></p>
+                <div class="previews" data-previews hidden></div>
+              </div>
+
+              <div class="cita-fields" id="citaFields" hidden>
+                <div class="cita-fields__head">
+                  <span class="cita-fields__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </span>
+                  <div>
+                    <strong>Datos de tu cita</strong>
+                    <small>Elige cuándo te gustaría venir. Te confirmamos disponibilidad por WhatsApp.</small>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label class="field">
+                    <span class="field__label">Fecha preferida <span class="req">*</span></span>
+                    <input type="date" name="fecha" min="{{ fecha_min }}" max="{{ fecha_max }}">
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Horario preferido <span class="req">*</span></span>
+                    <select name="hora">
+                      <option value="" selected disabled>Elige un horario</option>
+                      {% for hora in horas_cita %}
+                      <option value="{{ hora }}">{{ hora }}</option>
+                      {% endfor %}
+                    </select>
+                  </label>
+                </div>
+
+                <label class="check check--aviso">
+                  <input type="checkbox" name="adelanto" value="1">
+                  <span class="check__box" aria-hidden="true"></span>
+                  <span class="check__text">
+                    Entiendo que para confirmar mi cita debo dejar un adelanto de
+                    <strong>{{ estudio.adelanto.simbolo }}{{ estudio.adelanto.monto }} {{ estudio.adelanto.moneda }}</strong>,
+                    que forma parte del precio total de mi tatuaje y <strong>no es reembolsable</strong> si no asisto a mi cita o no aviso con antelación. <span class="req">*</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="form-alert" data-form-alert role="alert" hidden></div>
+
+              <button class="btn btn--gold btn--lg btn--full" type="submit" id="btnEnviar">
+                <span class="btn__label">Enviar mi solicitud</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="form-fine">Al enviar aceptas que te contactemos por WhatsApp o Instagram sobre esta solicitud. Tus fotos solo se usan para cotizar tu tatuaje.</p>
+            </form>
+
+            <div class="success" id="cotizacionExito" tabindex="-1" hidden>
+              <div class="success__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              </div>
+              <p class="eyebrow"><span>✦</span> Solicitud recibida</p>
+              <h3 class="success__title">¡Gracias, <span id="exitoNombre"></span>!</h3>
+              <p class="success__lead" id="exitoMensaje"></p>
+              <dl class="success__summary" id="exitoResumen"></dl>
+              <p class="success__folio">Tu folio: <strong id="exitoFolio"></strong></p>
+              <div class="success__actions">
+                <a class="btn btn--gold" id="exitoWa" href="#" target="_blank" rel="noopener" hidden>Enviar también por WhatsApp</a>
+                <button class="btn btn--ghost" type="button" id="btnOtraSolicitud">Hacer otra solicitud</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="quote__aside" aria-label="Información de cotización y citas">
+            <div class="aside-card reveal">
+              <p class="aside-card__eyebrow">Cómo funciona</p>
+              <ol class="steps">
+                <li>
+                  <span class="steps__num">1</span>
+                  <div><strong>Envíanos tu idea</strong><p>Cuéntanos qué imaginas, con el estilo, tamaño y zona del cuerpo.</p></div>
+                </li>
+                <li>
+                  <span class="steps__num">2</span>
+                  <div><strong>Recibe tu cotización</strong><p>Te escribimos por WhatsApp con el precio según estilo, color, tamaño y zona.</p></div>
+                </li>
+                <li>
+                  <span class="steps__num">3</span>
+                  <div><strong>Aparta tu cita con {{ estudio.adelanto.simbolo }}{{ estudio.adelanto.monto }}</strong><p>El adelanto se descuenta del precio total de tu tatuaje.</p></div>
+                </li>
+                <li>
+                  <span class="steps__num">4</span>
+                  <div><strong>¡A tatuarte!</strong><p>Te esperamos en el estudio en la fecha y hora acordadas.</p></div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="aside-card aside-card--gold reveal" style="--delay:.08s">
+              <p class="aside-card__eyebrow">Adelanto de cita</p>
+              <p class="aside-card__amount"><small>{{ estudio.adelanto.simbolo }}</small>{{ estudio.adelanto.monto }} <span>{{ estudio.adelanto.moneda }}</span></p>
+              <p class="aside-card__note">Forma parte del precio total de tu tatuaje.</p>
+              <p class="aside-card__warn">Si no asistes a tu cita o no avisas con antelación, el adelanto se pierde.</p>
+            </div>
+
+            <div class="aside-card aside-card--hours reveal" style="--delay:.14s">
+              <p class="aside-card__eyebrow">Horario</p>
+              <p class="aside-card__big">10:00 a. m. – 9:00 p. m.</p>
+              <p class="aside-card__note">Todos los días.</p>
+              {% if whatsapp_url %}
+              <a class="btn btn--ghost btn--full" href="{{ whatsapp_url }}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.16L2 22l4.97-1.6A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.1 15.08l-.3-.18-2.94.95.96-2.86-.2-.32A8.1 8.1 0 0 1 12.04 3.8Zm-3.5 4.2c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27 0 1.33.97 2.62 1.1 2.8.14.18 1.9 3.03 4.7 4.13 2.33.92 2.8.74 3.31.69.5-.05 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.52-.32-.27-.13-1.64-.8-1.9-.9-.25-.09-.43-.13-.62.14-.18.27-.7.9-.86 1.08-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.2-1.36-.81-.72-1.36-1.62-1.52-1.89-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.61-1.5-.85-2.05-.22-.53-.45-.55-.62-.56l-.53-.03Z"/></svg>
+                Prefiero escribir por WhatsApp
+              </a>
+              {% endif %}
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       PIE DE PÁGINA
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="{{ logo_badge }}" alt="" width="72" height="91" loading="lazy">
+        <div>
+          <p class="footer__name">Rebellos Tattoos Ink</p>
+          <p class="footer__tag">Tinta con carácter · @{{ estudio.instagram }}</p>
+        </div>
+      </div>
+
+      <nav class="footer__nav" aria-label="Enlaces del pie de página">
+        <a href="#artistas">Artistas</a>
+        <a href="#artista">El artista</a>
+        <a href="#equipo">Únete al equipo</a>
+        <a href="#idea">Sube tu idea</a>
+        <a href="#estudio">El estudio</a>
+        <a href="#videos">Videos</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="#cotizar">Cotizar / Agendar</a>
+      </nav>
+
+      <div class="footer__meta">
+        <p><strong>Horario:</strong> {{ estudio.horario_texto }}</p>
+        <p><strong>Adelanto de cita:</strong> {{ estudio.adelanto.simbolo }}{{ estudio.adelanto.monto }} {{ estudio.adelanto.moneda }} (se descuenta del precio total).</p>
+        <p>
+          <a href="https://www.instagram.com/{{ estudio.instagram }}/" target="_blank" rel="noopener">Instagram @{{ estudio.instagram }}</a>
+          {% if whatsapp_url %} · <a href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+        </p>
+        <p><a class="footer__admin" href="/admin">Acceso del estudio</a></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© {{ anio }} Rebellos Tattoos Ink. Todos los derechos reservados.</p>
+      <p>Hecho con tinta y código.</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp / cotizador -->
+  <a class="wa-float {{ 'wa-float--wa' if whatsapp_url else '' }}" id="waFloat" href="{{ whatsapp_url or '#cotizar' }}"{% if whatsapp_url %} target="_blank" rel="noopener"{% endif %} title="{{ 'Escríbenos por WhatsApp' if whatsapp_url else 'Cotiza tu tatuaje' }}" aria-label="{{ 'Escríbenos por WhatsApp' if whatsapp_url else 'Ir al cotizador' }}">
+    {% if whatsapp_url %}
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.16L2 22l4.97-1.6A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.1 15.08l-.3-.18-2.94.95.96-2.86-.2-.32A8.1 8.1 0 0 1 12.04 3.8Zm-3.5 4.2c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27 0 1.33.97 2.62 1.1 2.8.14.18 1.9 3.03 4.7 4.13 2.33.92 2.8.74 3.31.69.5-.05 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.52-.32-.27-.13-1.64-.8-1.9-.9-.25-.09-.43-.13-.62.14-.18.27-.7.9-.86 1.08-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.2-1.36-.81-.72-1.36-1.62-1.52-1.89-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.61-1.5-.85-2.05-.22-.53-.45-.55-.62-.56l-.53-.03Z"/></svg>
+    {% else %}
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    {% endif %}
+    <span class="wa-float__label">{{ 'Escríbenos' if whatsapp_url else 'Cotiza tu tatuaje' }}</span>
+  </a>
+
+  <!-- ============================================================
+       MODAL: POSTULACIÓN PARA TATUADORES
+       ============================================================ -->
+  <dialog class="modal" id="modalEquipo" aria-labelledby="modalEquipoTitulo">
+    <div class="modal__box">
+      <button class="modal__close" type="button" data-close-modal aria-label="Cerrar ventana">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div id="equipoFormWrap">
+        <p class="eyebrow"><span>✦</span> Únete al equipo</p>
+        <h3 class="modal__title" id="modalEquipoTitulo">Quiero <em>postularme</em></h3>
+        <p class="modal__lead">Déjanos tus datos y tu trabajo. Revisamos tu portafolio y te escribimos por WhatsApp.</p>
+
+        <form class="form" id="formEquipo" novalidate>
+          <input class="hp" type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-row">
+            <label class="field">
+              <span class="field__label">Nombre completo <span class="req">*</span></span>
+              <input type="text" name="nombre" required maxlength="80" autocomplete="name" placeholder="Tu nombre">
+            </label>
+            <label class="field">
+              <span class="field__label">WhatsApp <span class="req">*</span></span>
+              <input type="tel" name="whatsapp" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="55 1234 5678">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span class="field__label">Instagram <small>(opcional)</small></span>
+              <input type="text" name="instagram" maxlength="60" placeholder="@tuusuario">
+            </label>
+            <label class="field">
+              <span class="field__label">Portafolio o link <small>(opcional)</small></span>
+              <input type="text" name="portafolio" maxlength="250" inputmode="url" placeholder="https://...">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span class="field__label">Estilos que dominas <span class="req">*</span></span>
+              <input type="text" name="estilos" required maxlength="150" placeholder="Ej.: Realismo, blackwork, color">
+            </label>
+            <label class="field">
+              <span class="field__label">Experiencia <span class="req">*</span></span>
+              <select name="experiencia" required>
+                <option value="" selected disabled>Elige una opción</option>
+                {% for opcion in experiencia_opciones %}
+                <option value="{{ opcion }}">{{ opcion }}</option>
+                {% endfor %}
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">Cuéntanos de ti y de tu trabajo <span class="req">*</span></span>
+            <textarea name="mensaje" required minlength="15" maxlength="1000" rows="3" placeholder="Tu trayectoria, qué te gusta tatuar y por qué te gustaría sumarte al estudio."></textarea>
+          </label>
+          <div class="form-alert" data-form-alert role="alert" hidden></div>
+          <button class="btn btn--gold btn--lg btn--full" type="submit">
+            <span class="btn__label">Enviar postulación</span> <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="form-fine">Solo usaremos tus datos para contactarte sobre tu postulación.</p>
+        </form>
+      </div>
+
+      <div class="success success--modal" id="equipoExito" tabindex="-1" hidden>
+        <div class="success__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </div>
+        <p class="eyebrow"><span>✦</span> Postulación recibida</p>
+        <h3 class="success__title">¡Gracias, <span id="equipoExitoNombre"></span>!</h3>
+        <p class="success__lead">Ya tenemos tus datos. Revisaremos tu trabajo y te escribiremos por WhatsApp.</p>
+        <p class="success__folio">Tu folio: <strong id="equipoExitoFolio"></strong></p>
+        <div class="success__actions">
+          <button class="btn btn--gold" type="button" data-close-modal>Listo</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- LIGHTBOX DE LA GALERÍA -->
+  <dialog class="lightbox" id="lightbox" aria-label="Visor de fotos">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Cerrar visor">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Foto anterior">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img id="lightboxImg" alt="">
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Foto siguiente">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.REBELLOS = {
+      whatsappUrl: {{ whatsapp_url|tojson }},
+      maxArchivos: 5
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
