@@ -14,5 +14,9 @@ instance/
 *.sqlite3
 *.log
 
+# Material original sin comprimir (no se usa en la página)
+imagenes-nuevas/
+imagenes-nuevas.zip
+
 # Sistema
 .DS_Store

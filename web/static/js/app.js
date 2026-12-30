@@ -111,6 +111,40 @@
   }
 
   /* ------------------------------------------------------------------
+     Videos en bucle (portada y sección "Sobre mí")
+     Se cargan y reproducen solo cuando se ven en pantalla (ahorra datos);
+     el atributo poster muestra la portada mientras tanto.
+     ------------------------------------------------------------------ */
+  const videosBucle = $$(".js-autoplay");
+  if (videosBucle.length) {
+    const reproducirVideo = (video) => {
+      video.muted = true;
+      const reproduccion = video.play();
+      if (reproduccion && typeof reproduccion.catch === "function") reproduccion.catch(() => {});
+    };
+    if (prefiereMenosMovimiento) {
+      videosBucle.forEach((video) => video.pause());
+    } else if ("IntersectionObserver" in window) {
+      const observadorVideos = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((entrada) => {
+            const video = entrada.target;
+            if (entrada.isIntersecting) reproducirVideo(video);
+            else if (!video.paused) video.pause();
+          });
+        },
+        { threshold: 0.15 }
+      );
+      videosBucle.forEach((video) => {
+        video.muted = true;
+        observadorVideos.observe(video);
+      });
+    } else {
+      videosBucle.forEach(reproducirVideo);
+    }
+  }
+
+  /* ------------------------------------------------------------------
      Encabezado: fondo al hacer scroll y menú móvil
      ------------------------------------------------------------------ */
   const header = $("#siteHeader");
@@ -841,9 +875,12 @@
   let elementosGaleria = [];
   let indiceGaleria = 0;
 
-  function itemsGaleriaVisibles() {
+  function itemsDeGaleria(item) {
+    const grupo = item.closest("[data-galeria-group]");
+    if (grupo) return $$("[data-galeria-item]", grupo);
     const panelVisible = panelesGaleria.find((panel) => !panel.hidden);
-    return panelVisible ? $$("[data-galeria-item]", panelVisible) : [];
+    if (panelVisible) return $$("[data-galeria-item]", panelVisible);
+    return $$("[data-galeria-item]");
   }
 
   function mostrarFotoGaleria() {
@@ -866,7 +903,7 @@
 
   function abrirGaleria(item) {
     if (!lightbox) return;
-    elementosGaleria = itemsGaleriaVisibles();
+    elementosGaleria = itemsDeGaleria(item);
     indiceGaleria = Math.max(0, elementosGaleria.indexOf(item));
     mostrarFotoGaleria();
     if (typeof lightbox.showModal === "function") {
